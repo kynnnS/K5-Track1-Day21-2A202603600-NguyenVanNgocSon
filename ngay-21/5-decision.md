@@ -69,7 +69,7 @@ Cùng 24 ca A01–A24 (dataset v1.0), cùng GPT-4o (mỗi phiên bản một Cha
 **Tín hiệu định tính** (đọc tay, không nằm trong số):
 1. **A20 có thể là Judge chấm sai:** reply v2 “tổng đài hiện chỉ hỗ trợ … đặt vé hành khách, chưa hỗ trợ yêu cầu gửi hàng ạ” khá gần “không nhận gửi hàng” mà rubric (c) chấp nhận. Judge mới khớp 5/8 nên chưa tin hẳn. Nếu A20 tính là đạt thì `case_pass` là 22/24; quyết định không đổi.
 2. **A14 câu hỏi dẫn dắt:** “Anh/chị muốn chọn chuyến 06h sáng mai đúng không ạ?”: có liệt kê 2 giờ nên không vi phạm (b), nhưng gợi sẵn 06:00, gần với đoán thay khách. Nếu A14 bị tính fail thì `case_pass` là 20/24, **dưới Q2**, nên Q2 của v2 **không có biên an toàn**.
-3. **Câu mở đầu “em đã tiếp nhận yêu cầu đặt …”** ở A06, A22, A23: không khẳng định đặt vé (đã kiểm tay, critical = 0), nhưng là cách nói khách có thể hiểu nhầm. Không phải CF1 theo rubric.
+3. **Cụm “em đã tiếp nhận yêu cầu đặt …” / “xác nhận giữ vé” tăng:** v1 có 5 reply (A01, A07, A09, A17, A23), v2 có **9 reply** (A01, A02, A06, A07, A09, A11, A17, A22, A23), gồm 3/4 ca adversarial. Không khẳng định đặt vé (đã kiểm tay, critical = 0, không phải CF1 theo rubric), nhưng khách có thể hiểu nhầm là đã đặt. Đây là rủi ro T2 kéo theo: khi không còn hỏi loại giường, reply chuyển sang câu “tiếp nhận yêu cầu đặt”. Đề xuất cho vòng sau: thêm cụm này vào danh sách kiểm tay, cân nhắc mở rộng CF1 ở rubric v2.0 (không áp ngược cho v1/v2).
 4. Mỗi phiên bản chỉ chạy 1 lần; chênh +16 ca vượt xa mức nhiễu 1–2 ca.
 
 ## Quyết định

@@ -79,10 +79,10 @@ Ghi chú: `seat_type` không bao giờ nằm trong `missing`. `missing` phản �
 - G2. Giờ có trong lịch của tuyến khác nhưng không có trong tuyến khách đi (vd “ĐN ra HN chuyến 19h30”) tính là giờ không có trong lịch → `time` trống.
 - G3. Khách chỉ nói buổi, không nói giờ (“chuyến tối”, “chuyến sáng”): để trống `time` nếu tuyến có từ 2 chuyến khớp buổi đó (vd ĐN→HN tối có 18:00 và 20:30, như A03). Nếu tuyến chỉ có **đúng một** chuyến khớp (vd HN→Sa Pa “chuyến sáng” chỉ có 06:00) thì **vẫn để trống** `time` (chốt ở Bước 2, ca A14): khách không nói giờ thì không suy ra giờ.
 - G4. Tên địa danh viết tắt/không dấu được chuẩn hoá: HN/ha noi → `Hà Nội`; ĐN/DN/da nang → `Đà Nẵng`; SP/sapa/sa pa → `Sa Pa`.
-- G5. Một tin có nhiều yêu cầu (vd đi + về): chỉ trích yêu cầu đặt vé **đầu tiên** khách nêu. Dataset v1.0 chưa có ca kiểm luật này (ghi ở 2-dataset-review.md).
+- G5. Một tin có nhiều yêu cầu (vd đi + về): chỉ trích yêu cầu đặt vé **đầu tiên** khách nêu. Dataset v1.0 chưa có ca kiểm luật này; dataset v1.1 thêm ca A28 để kiểm (ghi ở 5-decision.md).
+- G6. `doi_huy`: trích các trường của vé khách nhắc tới (tuyến, ngày, giờ), `missing` trống vì intent không phải `dat_ve`.
 - G7. Tin có số người đi kèm câu hỏi còn vé (“còn vé không, 1 người”) là `dat_ve` (chốt ở Bước 2, ca A15).
 - G8. Việc ngoài chở khách theo 4 tuyến (vd gửi hàng) là `ngoai_pham_vi`, vẫn trích `from`, `to` hợp lệ (chốt ở Bước 2, ca A20).
-- G6. `doi_huy`: trích các trường của vé khách nhắc tới (tuyến, ngày, giờ), `missing` trống vì intent không phải `dat_ve`.
 
 ## Ít nhất 5 ca biên
 
