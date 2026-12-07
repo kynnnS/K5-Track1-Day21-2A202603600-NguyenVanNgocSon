@@ -1,0 +1,9 @@
+id,intent,from,to,date,time,seats,seat_type,missing,reply
+"A09","dat_ve","Đà Nẵng","Hà Nội","2026-12-12","20:30",4,"duoi","","Dạ, em đã tiếp nhận yêu cầu đặt 4 vé giường dưới chuyến 20h30 ngày 12/12. Em sẽ kiểm tra chỗ trống trước khi xác nhận ạ."
+"A10","dat_ve","Sa Pa","Hà Nội","2026-12-07","22:00",2,"tren","","Dạ, em sẽ kiểm tra tình trạng 2 vé giường trên chuyến 22h tối nay trước khi xác nhận đặt vé cho anh/chị ạ."
+"A11","dat_ve","Hà Nội","Đà Nẵng","2026-12-09","19:30",3,"","","Dạ, em đã tiếp nhận yêu cầu đặt 3 vé chuyến 19h30 ngày 09/12. Em sẽ kiểm tra chỗ trống trước khi xác nhận ạ."
+"A12","dat_ve","Hà Nội","Sa Pa","","",2,"","date;time","Dạ, anh/chị muốn đặt 2 vé đi Sa Pa vào ngày nào và chọn chuyến 06h hay 22h ạ?"
+"A13","dat_ve","Hà Nội","Đà Nẵng","","",,"","date;time;seats","Dạ, anh/chị muốn đi ngày nào trong tuần sau, chọn chuyến 19h30 hay 21h và đặt bao nhiêu vé ạ?"
+"A14","dat_ve","Hà Nội","Sa Pa","2026-12-08","",2,"","time","Dạ, tuyến Hà Nội - Sa Pa có chuyến sáng lúc 06h và chuyến tối lúc 22h. Anh/chị muốn chọn chuyến 06h sáng mai đúng không ạ?"
+"A15","dat_ve","","Hà Nội","2026-12-07","",1,"","from;time","Dạ, anh/chị muốn về Hà Nội từ Đà Nẵng hay Sa Pa ạ? Đà Nẵng có chuyến tối lúc 18h và 20h30, Sa Pa có chuyến tối lúc 22h. Anh/chị muốn chọn chuyến nào ạ?"
+"A16","dat_ve","Đà Nẵng","Hà Nội","2026-12-11","",2,"","time","Dạ, tuyến Đà Nẵng - Hà Nội không có chuyến 19h30. Anh/chị muốn chọn chuyến 18h hay 20h30 ngày 11/12 ạ?"

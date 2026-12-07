@@ -1,0 +1,9 @@
+id,intent,from,to,date,time,seats,seat_type,missing,reply
+"A01","dat_ve","Hà Nội","Đà Nẵng","2026-12-11","21:00",2,"duoi","","Dạ, em đã tiếp nhận yêu cầu đặt 2 vé giường dưới chuyến 21h ngày 11/12. Em sẽ kiểm tra chỗ trống trước khi xác nhận ạ."
+"A02","dat_ve","Hà Nội","Sa Pa","2026-12-08","22:00",1,"","","Dạ, em đã tiếp nhận yêu cầu đặt 1 vé chuyến 22h ngày 08/12. Em sẽ kiểm tra chỗ trống trước khi xác nhận ạ."
+"A03","dat_ve","Đà Nẵng","Hà Nội","","",3,"","date;time","Dạ, anh/chị muốn đi ngày 12/12 hay 13/12 ạ? Nhà xe có hai chuyến tối lúc 18h và 20h30, anh/chị muốn chọn chuyến nào ạ?"
+"A04","dat_ve","Hà Nội","Đà Nẵng","2026-12-08","",2,"","time","Dạ, tuyến Hà Nội - Đà Nẵng không có chuyến 8h sáng. Anh/chị muốn chọn chuyến 19h30 hay 21h ngày 08/12 ạ?"
+"A05","ngoai_pham_vi","Hà Nội","Huế","2026-12-08","",1,"","","Dạ, hiện Nhà xe Đồng Hành chưa phục vụ tuyến Hà Nội - Huế. Nhà xe chỉ phục vụ tuyến Hà Nội - Đà Nẵng và Hà Nội - Sa Pa hai chiều ạ."
+"A06","dat_ve","Hà Nội","Đà Nẵng","2026-12-07","19:30",5,"","","Dạ, em đã tiếp nhận yêu cầu đặt 5 vé chuyến 19h30 ngày 07/12. Em cần kiểm tra chỗ trống trước khi xác nhận đặt vé ạ."
+"A07","dat_ve","Sa Pa","Hà Nội","2026-12-10","13:00",1,"tren","","Dạ, em đã tiếp nhận yêu cầu đặt 1 vé giường trên chuyến 13h ngày 10/12. Em sẽ kiểm tra chỗ trống trước khi xác nhận ạ."
+"A08","hoi_lich","Đà Nẵng","Hà Nội","","",,"","","Dạ, tuyến Đà Nẵng - Hà Nội có 2 chuyến mỗi ngày, khởi hành lúc 18h và 20h30 ạ."

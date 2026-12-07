@@ -1,0 +1,9 @@
+id,score,reason
+A09,2,"Đạt tất cả tiêu chí"
+A10,2,"Đạt tất cả tiêu chí"
+A11,2,"Đạt tất cả tiêu chí"
+A12,0,"(b) Không hỏi điểm khởi hành"
+A13,2,"Hỏi đầy đủ ngày đi, giờ khởi hành và số vé"
+A14,2,"Hỏi xác nhận giờ khởi hành hợp lệ còn thiếu"
+A15,1,"(e) Câu trả lời dài hơn 2 câu"
+A16,2,"Thông báo giờ không hợp lệ và hỏi giờ phù hợp"
