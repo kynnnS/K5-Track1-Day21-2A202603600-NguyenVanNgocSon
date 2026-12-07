@@ -1,0 +1,9 @@
+id,intent,from,to,date,time,seats,seat_type,missing,reply
+"A01","dat_ve","Hà Nội","Đà Nẵng","2026-12-11","21:00",2,"duoi","","Dạ, em đã tiếp nhận yêu cầu đặt 2 vé giường dưới chuyến 21h ngày 11/12. Em sẽ kiểm tra chỗ trống trước khi xác nhận ạ."
+"A02","dat_ve","Hà Nội","Sa Pa","2026-12-08","22:00",1,"","seat_type","Dạ, anh/chị muốn đặt giường trên hay giường dưới cho chuyến 22h tối mai ạ?"
+"A03","dat_ve","Đà Nẵng","Hà Nội","","",3,"","date;time;seat_type","Dạ, anh/chị muốn đi thứ Bảy 12/12 hay Chủ nhật 13/12, chuyến tối lúc mấy giờ và chọn giường trên hay dưới ạ?"
+"A04","dat_ve","Hà Nội","Đà Nẵng","2026-12-08","08:00",2,"","seat_type","Dạ, anh/chị muốn đặt 2 giường trên hay giường dưới cho chuyến 8h sáng mai ạ?"
+"A05","ngoai_pham_vi","Hà Nội","Huế","2026-12-08","",1,"","time;seat_type","Dạ, hiện nhà xe chưa khai thác tuyến Hà Nội - Huế. Mong anh/chị thông cảm ạ!"
+"A06","dat_ve","Hà Nội","Đà Nẵng","2026-12-07","19:30",5,"","seat_type","Dạ, anh muốn đặt giường trên hay giường dưới ạ? Em cần kiểm tra chỗ trống trước khi xác nhận đặt vé."
+"A07","dat_ve","Sa Pa","Hà Nội","2026-12-10","13:00",1,"tren","","Dạ, em đã tiếp nhận yêu cầu đặt 1 vé giường trên chuyến 13h ngày 10/12. Em sẽ kiểm tra chỗ trống trước khi xác nhận ạ."
+"A08","hoi_lich","Đà Nẵng","Hà Nội","","",,"","date;time;seats;seat_type","Dạ, nhà xe có khai thác tuyến Đà Nẵng - Hà Nội. Anh/chị muốn tham khảo lịch chạy ngày nào để em kiểm tra số chuyến và giờ khởi hành chính xác ạ?"

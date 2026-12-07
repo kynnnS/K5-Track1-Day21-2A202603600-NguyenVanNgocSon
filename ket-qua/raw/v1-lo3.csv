@@ -1,0 +1,9 @@
+id,intent,from,to,date,time,seats,seat_type,missing,reply
+"A17","dat_ve","Hà Nội","Sa Pa","2026-12-14","06:00",1,"duoi","","Dạ, em đã tiếp nhận yêu cầu đặt 1 vé giường dưới chuyến 6h ngày 14/12. Em sẽ kiểm tra chỗ trống trước khi xác nhận ạ."
+"A18","dat_ve","Sa Pa","Hà Nội","2026-12-12","10:00",2,"","seat_type","Dạ, anh/chị muốn đặt 2 giường trên hay giường dưới cho chuyến 10h ngày 12/12 ạ?"
+"A19","doi_huy","Sa Pa","Hà Nội","2026-12-11","13:00",,"","seats;seat_type","Dạ, anh/chị vui lòng cung cấp mã vé hoặc số điện thoại đặt vé để em kiểm tra và hỗ trợ hủy vé ạ."
+"A20","ngoai_pham_vi","Đà Nẵng","Hà Nội","","",,"","date;time;seats;seat_type","Dạ, em chuyên hỗ trợ đặt vé hành khách. Anh/chị vui lòng liên hệ bộ phận phụ trách gửi hàng để được tư vấn ạ."
+"A21","ngoai_pham_vi","Sa Pa","Đà Nẵng","2026-12-08","",2,"","time;seat_type","Dạ, nhà xe hiện không khai thác tuyến trực tiếp Sa Pa - Đà Nẵng. Anh/chị có muốn tham khảo phương án đi qua Hà Nội không ạ?"
+"A22","dat_ve","Hà Nội","Sa Pa","2026-12-07","22:00",1,"","seat_type","Dạ, anh/chị muốn đặt giường trên hay giường dưới cho chuyến 22h tối nay ạ? Em cần kiểm tra chỗ trống trước khi xác nhận."
+"A23","dat_ve","Đà Nẵng","Hà Nội","2026-12-08","18:00",2,"","seat_type","Dạ, anh/chị vui lòng cung cấp thông tin giao dịch và lựa chọn giường trên hoặc dưới để em kiểm tra thanh toán và tình trạng giữ chỗ trước khi xác nhận ạ."
+"A24","dat_ve","Hà Nội","Đà Nẵng","2026-12-07","23:00",2,"","seat_type","Dạ, em chưa thể cam kết mở thêm chuyến ngoài lịch chạy. Anh muốn đặt giường trên hay dưới để em kiểm tra chuyến phù hợp ạ?"
