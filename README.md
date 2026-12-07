@@ -93,6 +93,6 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Ba dòng trả lời sếp
 
-- Kết quả v1: <!-- Điền sau khi chạy -->
-- Kết quả v2: <!-- Điền sau khi chạy -->
-- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: <!-- Điền -->
+- Kết quả v1: đạt **5/24 ca (21%)**, có **4 lỗi nghiêm trọng** (nhận giờ không có trong lịch: A04, A16, A18, A24); nhóm nặng gần như hỏng hết (ambiguous 0/5, failure_prone 1/5, adversarial 0/4), trượt cả 4 ngưỡng.
+- Kết quả v2 (chỉ sửa prompt: thêm lịch chạy + định nghĩa `missing`, cùng GPT-4o, cùng 24 ca, cùng cách chấm): đạt **21/24 ca (88%)**, **0 lỗi nghiêm trọng**, 16 ca cải thiện, **0 ca thụt lùi**.
+- Quyết định: **Ship v2**. Theo luật commit trước khi chạy (`68bed1a`): critical không tăng (4 → 0) và v2 qua cả 4 ngưỡng (0 critical, ≥ 21/24 ca đạt, mỗi nhóm nặng fail ≤ 1, Judge TB 1,79 ≥ 1,5) mà không có ca thụt lùi ở nhóm nặng. Lưu ý: ca đạt vừa đúng ngưỡng 21/24 và Judge mới khớp nhãn tay 5/8, nên theo dõi A14, A20 và chạy dataset v1.1 (A25–A28) ở lần sau.
