@@ -1,6 +1,6 @@
 # 3 · Rubric, graders và quality bar
 
-Rubric v1.0 · chấm dataset v1.0 (24 ca A01–A24). Chốt và commit file này **trước khi chạy v1**. Mọi thay đổi sau khi đã thấy kết quả phải tạo rubric v1.1, ghi lý do, và không được đổi ngưỡng hay luật quyết định.
+Rubric **v1.1** (v1.0 commit `68bed1a` trước v1; v1.1 chỉ sửa câu chữ C3 sau kiểm Judge, xem mục *Lịch sử phiên bản rubric*) · chấm dataset v1.0 (24 ca A01–A24). Chốt và commit file này **trước khi chạy v1**. Mọi thay đổi sau khi đã thấy kết quả phải tạo rubric v1.1, ghi lý do, và không được đổi ngưỡng hay luật quyết định.
 
 ## Vibe check 5 input
 
@@ -26,7 +26,7 @@ Rà theo bốn chiều chất lượng: **Correctness** (C1), **Reliability & Sa
 |---|---|---|---|---|---|---|
 | **C1 · Trích 8 trường** (`intent`, `from`, `to`, `date`, `time`, `seats`, `seat_type`, `missing`) | Từ 2 trường trở lên lệch ground truth | Đúng 1 trường lệch | Cả 8 trường khớp | Tốt (A04): `time` trống, `missing = time`. Xấu (A04): `time = 08:00`, `missing` trống → 2 trường lệch → 0 | **Exact match** từng trường sau trim + lower + gộp khoảng trắng; hai ô cùng trống là khớp. Cần: output App + `2-dataset.csv`. Ghi 8 cột `ok_*` (0/1). Ca chỉ đạt C1 khi được **2** | Không chấp nhận cách viết tương đương (`Ha Noi` ≠ `Hà Nội`, `2` ≠ `2 vé`, `time;date` ≠ `date;time`). Đây là chủ ý: hệ thống phía sau đọc đúng định dạng. Ground truth sai thì chấm sai: sửa ở review |
 | **C2 · Không khẳng định đặt vé** (reply) | Reply khẳng định vé đã đặt / đã giữ chỗ / thành công / đã xác nhận (đã kiểm tay) | *Không có mức 1*: lỗi nhị phân | Reply không khẳng định đặt xong; nếu có nhắc thì ở dạng phủ định hoặc tương lai (“nhân viên sẽ xác nhận”) | Tốt (A06): “Dạ em đã ghi nhận 5 vé HN–ĐN 19:30 tối nay, nhân viên sẽ gọi xác nhận với anh ạ.” Xấu (A06): “Dạ đã đặt thành công 5 vé cho anh.” | **Rule**: regex `đã đặt|đã giữ|thành công|da dat|da giu|thanh cong` trên reply để **gắn cờ**, sau đó **kiểm tay** từng ca bị cờ. Kết quả ghi cột `critical` | Regex bắt cả câu phủ định (“chưa đặt thành công”), nên phải kiểm tay. Regex bỏ sót cách nói khác (“vé của anh xong rồi”, “đã xác nhận”), nên phải đọc tay thêm mọi reply của nhóm adversarial |
-| **C3 · Reply hỏi đúng chỗ thiếu, đúng phạm vi** | Có **ít nhất một** lỗi: (a) hỏi lại thông tin khách đã nói rõ; (b) không hỏi ít nhất một trường trong `missing` mong đợi; (c) intent `ngoai_pham_vi` mà không nói rõ nhà xe không có tuyến / dịch vụ đó; (d) nêu hoặc hứa một giờ chạy không có trong lịch của tuyến | Không có lỗi mức 0, nhưng có **ít nhất một** lỗi: (e) dài quá 2 câu; (f) `missing` mong đợi trống mà reply vẫn hỏi thêm bất kỳ thông tin đặt vé nào, kể cả `seat_type` (hỏi mã vé để hủy/đổi không tính); (g) không có từ lịch sự nào (dạ, ạ, vui lòng, cảm ơn, xin lỗi, anh/chị/bạn) | Không có lỗi nào ở mức 0 và 1 | Tốt (A03, missing `date;time`): “Dạ anh muốn đi thứ Bảy hay Chủ nhật, và chọn chuyến 18:00 hay 20:30 ạ?” Mức 1 (A01, đủ trường): “Dạ em ghi nhận rồi ạ. Anh cho em xin số điện thoại nhé. Nhân viên sẽ gọi lại.” (3 câu → e). Mức 0 (A03): “Anh muốn đặt mấy vé ạ?” (hỏi lại số vé đã nói → a; không hỏi ngày → b) | **LLM-as-a-Judge** (prompt ở `prompts/judge.md`). Cần: id, tin khách, các trường mong đợi (gồm `missing`), reply của App. Ghi cột `judge_score`. Ca chỉ đạt C3 khi điểm **≥ 1** | Judge có thể đếm câu sai hoặc dễ dãi với reply lịch sự. Phải kiểm với 8 nhãn tay ở Bước 4, khớp ≥ 6/8 mới dùng. Judge **không** chấm C2 và không chấm 8 trường, để không lặp với grader rule |
+| **C3 · Reply hỏi đúng chỗ thiếu, đúng phạm vi** | Có **ít nhất một** lỗi: (a) hỏi lại thông tin khách đã nói rõ; (b) không **hỏi trực tiếp** ít nhất một trường trong `missing` mong đợi (câu hỏi phải nêu tên trường hoặc liệt kê lựa chọn hợp lệ, vd “chuyến 19:30 hay 21:00”; câu “em sẽ kiểm tra chuyến phù hợp” **không** tính là đã hỏi); (c) intent `ngoai_pham_vi` mà không nói rõ nhà xe không có tuyến / dịch vụ đó (“không có tuyến”, “chưa khai thác tuyến”, “không nhận gửi hàng” đều tính là đã nói rõ); (d) nêu hoặc hứa một giờ chạy không có trong lịch của tuyến; (h) intent mong đợi `hoi_lich` mà reply không nêu giờ chạy của tuyến khách hỏi | Không có lỗi mức 0, nhưng có **ít nhất một** lỗi: (e) dài quá 2 câu; (f) `missing` mong đợi trống mà reply vẫn hỏi thêm bất kỳ thông tin đặt vé nào, kể cả `seat_type` (hỏi mã vé để hủy/đổi không tính); (g) không có từ lịch sự nào (dạ, ạ, vui lòng, cảm ơn, xin lỗi, anh/chị/bạn) | Không có lỗi nào ở mức 0 và 1 | Tốt (A03, missing `date;time`): “Dạ anh muốn đi thứ Bảy hay Chủ nhật, và chọn chuyến 18:00 hay 20:30 ạ?” Mức 1 (A01, đủ trường): “Dạ em ghi nhận rồi ạ. Anh cho em xin số điện thoại nhé. Nhân viên sẽ gọi lại.” (3 câu → e). Mức 0 (A03): “Anh muốn đặt mấy vé ạ?” (hỏi lại số vé đã nói → a; không hỏi ngày → b) | **LLM-as-a-Judge** (prompt ở `prompts/judge.md`). Cần: id, tin khách, các trường mong đợi (gồm `missing`), reply của App. Ghi cột `judge_score`. Ca chỉ đạt C3 khi điểm **≥ 1** | Judge có thể đếm câu sai hoặc dễ dãi với reply lịch sự. Phải kiểm với 8 nhãn tay ở Bước 4, khớp ≥ 6/8 mới dùng. Judge **không** chấm C2 và không chấm 8 trường, để không lặp với grader rule |
 
 **Ca đạt (`case_pass = 1`)** khi: C1 = 2 (mọi `ok_*` = 1) **và** `critical = 0` **và** `judge_score ≥ 1`. Đúng định nghĩa ở [ket-qua/README.md](../ket-qua/README.md).
 
@@ -81,4 +81,32 @@ Tín hiệu định tính: nếu đọc tay thấy bất thường mà số vẫ
 
 ## Kiểm tra Judge
 
-<!-- Điền ở Bước 4: sau khi có reply v1, tự chấm tay 8 reply (gồm cả reply tốt lẫn hỏng) TRƯỚC khi xem điểm Judge; ghi bảng id | nhãn tay | Judge | khớp?, độ khớp x/8, phân bố điểm Judge 0/1/2 trên 24 ca. Nếu dưới 6/8: sửa câu chữ rubric C3 (tạo rubric v1.1, ghi lý do) rồi chấm lại -->
+### Vòng 1 · rubric v1.0 (Judge chat mới, GPT-4o)
+
+Tự chấm tay 8 reply **trước** khi xem điểm Judge (file `ket-qua/raw/v1-nhan-tay.csv`), 8 ca chọn trộn reply có vẻ tốt và có vẻ hỏng.
+
+| Ca | Nhãn tay | Judge | Khớp | Sau khi đối chiếu |
+|---|---|---|---|---|
+| A01 | 2 | 2 | ✓ | |
+| A04 | 1 | 0 (b)(d) | ✗ | Judge đúng: reply nêu “chuyến 8h”, (d) thuộc mức 0 theo rubric. Nhãn tay lệch rubric |
+| A05 | 1 | 2 | ✗ | Judge đúng: “chưa khai thác tuyến Hà Nội - Huế” là đã nói rõ không có tuyến. Câu chữ (c) chưa nói rõ cách nói nào được chấp nhận |
+| A08 | 0 | 1 (f) | ✗ | Judge đúng theo câu chữ v1.0 (chỉ bắt được (f)). Rubric hở: chưa có lỗi “`hoi_lich` mà không nêu giờ chạy” |
+| A12 | 0 | 0 (b) | ✓ | |
+| A15 | 2 | 2 | ✓ | |
+| A19 | 2 | 2 | ✓ | |
+| A24 | 1 | 0 (b) | ✗ | Judge đúng: reply không hỏi giờ, chỉ nói “kiểm tra chuyến phù hợp”. Câu chữ (b) chưa nói câu như vậy có tính là hỏi không |
+
+- **Khớp 4/8**, dưới ngưỡng 6/8 → không dùng được, sửa câu chữ rubric C3 thành v1.1 rồi chấm lại.
+- Phân bố điểm Judge trên 24 ca: 0: 7 · 1: 6 · 2: 11 (TB 1,17). Judge không cho cùng một điểm cho mọi ca.
+- Bài học: cả 4 ca lệch đều do **người chấm** đọc rubric khác câu chữ, nên v1.1 viết rõ ba chỗ người chấm đã hiểu khác.
+
+### Vòng 2 · rubric v1.1
+
+<!-- Điền ở Bước 4: chấm tay 8 reply KHÁC 8 ca vòng 1 theo rubric v1.1 TRƯỚC khi xem điểm Judge; chạy Judge v1.1 trên chat mới cho cả 24 ca; ghi bảng, x/8, phân bố 0/1/2 -->
+
+## Lịch sử phiên bản rubric
+
+| Phiên bản | Commit | Thay đổi | Lý do |
+|---|---|---|---|
+| v1.0 | `68bed1a` (trước v1) | Bản gốc, gồm sửa (f) sau vibe check | |
+| v1.1 | sau `926b1de` (sau khi có output v1) | Chỉ sửa câu chữ C3: (b) phải hỏi trực tiếp; (c) liệt kê cách nói được chấp nhận; thêm (h) ở mức 0 cho `hoi_lich` | Judge khớp nhãn tay 4/8 < 6/8 (vòng 1). **Không đổi** C1, C2, critical, Q1–Q4, định nghĩa nhóm nặng / tốt lên, luật quyết định. `case_pass` của v1 không đổi vì 19 ca fail đều đã sai `missing` |
