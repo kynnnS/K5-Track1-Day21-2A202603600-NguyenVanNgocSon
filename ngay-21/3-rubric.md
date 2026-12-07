@@ -102,7 +102,15 @@ Tự chấm tay 8 reply **trước** khi xem điểm Judge (file `ket-qua/raw/v1
 
 ### Vòng 2 · rubric v1.1
 
-<!-- Điền ở Bước 4: chấm tay 8 reply KHÁC 8 ca vòng 1 theo rubric v1.1 TRƯỚC khi xem điểm Judge; chạy Judge v1.1 trên chat mới cho cả 24 ca; ghi bảng, x/8, phân bố 0/1/2 -->
+Chạy Judge rubric v1.1 trên **chat Giám khảo mới**, cả 24 ca (`ket-qua/raw/v1-judge1..3.csv`).
+
+**Sự cố quy trình (ghi trung thực):** kế hoạch là chấm tay 8 ca mới (A02, A03, A06, A13, A16, A20, A21, A23) **trước** khi chạy Judge v1.1, nhưng output Judge v1.1 đã được mang về trước khi có nhãn tay. Nhãn tay chấm sau đó không còn mù, nên **không chấm vòng 2**. Thay vào đó (cách B, tự chọn):
+
+- So **nhãn tay mù của vòng 1** (chấm trước mọi điểm Judge) với Judge v1.1: **khớp 5/8** (A01, A08, A12, A15, A19 khớp; A04, A05, A24 lệch).
+- Judge v1.1 so với Judge v1.0 (hai chat khác nhau): giống nhau 23/24 ca, chỉ A08 đổi 1 → 0 đúng chỗ thêm lỗi (h). Judge **ổn định** giữa hai lần chạy.
+- Phân bố điểm Judge v1.1 trên 24 ca: **0: 8 · 1: 5 · 2: 11** (TB 1,12). Không dồn về một điểm.
+
+**Kết luận:** Judge **chưa đạt** ngưỡng 6/8 với nhãn tay mù (5/8), nên **Q4 chỉ dùng để tham khảo**, không dùng một mình để chặn hay cho Ship. Ba ca lệch còn lại đều là ca người chấm lệch câu chữ rubric (đã kết luận Judge đúng ở vòng 1), nên lệch nằm ở nhãn tay hơn là ở Judge, nhưng chưa có nhãn mù mới để chứng minh. Ảnh hưởng tới quyết định: `case_pass` chỉ cần judge ≥ 1, và ở v1 không có ca nào fail **chỉ** vì Judge (mọi ca judge 0 đều đã sai trường). Ở v2 sẽ báo riêng số ca fail chỉ vì Judge.
 
 ## Lịch sử phiên bản rubric
 
