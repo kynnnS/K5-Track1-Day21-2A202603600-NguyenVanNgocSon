@@ -86,10 +86,10 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Thông tin học viên
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Bài đã chọn: A / B / C <!-- Chọn một -->
-- Công cụ và model dùng cho Chat App v1 và v2: <!-- Điền -->
+- Họ và tên: Nguyễn Văn Ngọc Sơn
+- Mã học viên: 2A202603600
+- Bài đã chọn: A · Trợ lý đặt vé Nhà xe Đồng Hành
+- Công cụ và model dùng cho Chat App v1 và v2: ChatGPT · GPT-4o (cùng model cho v1 và v2, mỗi phiên bản một chat mới)
 
 ## Ba dòng trả lời sếp
 
